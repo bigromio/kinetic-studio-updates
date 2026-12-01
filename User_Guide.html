@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CutawayFlow Studio — Official User Guide</title>
+  <style>
+    :root {
+      --bg: #070b14;
+      --panel: #0f172a;
+      --border: #1e293b;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --green: #34d399;
+      --gold: #fbbf24;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 40px 24px 80px;
+    }
+    .hero {
+      background: linear-gradient(135deg, #0f172a 0%, #111c33 100%);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 36px;
+      margin-bottom: 32px;
+    }
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .pill {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      color: #7dd3fc;
+      text-transform: uppercase;
+    }
+    .pill.green {
+      background: rgba(52, 211, 153, 0.14);
+      border-color: rgba(52, 211, 153, 0.4);
+      color: #6ee7b7;
+    }
+    .pill.gold {
+      background: rgba(251, 191, 36, 0.14);
+      border-color: rgba(251, 191, 36, 0.4);
+      color: #fde68a;
+    }
+    h1 {
+      margin: 0 0 10px;
+      font-size: 34px;
+      color: #ffffff;
+    }
+    .subtitle {
+      color: #cbd5e1;
+      font-size: 17px;
+      margin: 0;
+    }
+    .toc {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin: 24px 0 36px;
+    }
+    .toc a {
+      display: block;
+      padding: 12px 16px;
+      border-radius: 12px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 14px;
+    }
+    .toc a:hover {
+      border-color: var(--accent);
+    }
+    section {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px 30px;
+      margin-bottom: 26px;
+    }
+    h2 {
+      margin-top: 0;
+      font-size: 23px;
+      color: #ffffff;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+    }
+    h3 {
+      color: #bae6fd;
+      margin-top: 20px;
+      margin-bottom: 8px;
+      font-size: 17px;
+    }
+    code, pre {
+      font-family: Consolas, 'Courier New', monospace;
+      background: #060a12;
+      border: 1px solid #1e293b;
+      border-radius: 8px;
+    }
+    code {
+      padding: 2px 7px;
+      font-size: 13px;
+      color: #7dd3fc;
+    }
+    pre {
+      padding: 14px 16px;
+      overflow-x: auto;
+      font-size: 13px;
+      color: #e2e8f0;
+    }
+    .shot {
+      margin: 18px 0 8px;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid #334155;
+      background: #060a12;
+    }
+    .shot img {
+      width: 100%;
+      display: block;
+    }
+    .shot-cap {
+      padding: 10px 14px;
+      font-size: 13px;
+      color: var(--muted);
+      border-top: 1px solid #1e293b;
+    }
+    .topic-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .topic-card {
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: #091020;
+      border: 1px solid #1e293b;
+      font-size: 14px;
+    }
+    .note {
+      padding: 14px 16px;
+      border-radius: 10px;
+      background: rgba(56, 189, 248, 0.08);
+      border-left: 4px solid var(--accent);
+      margin: 14px 0;
+      font-size: 14px;
+    }
+    .note.green {
+      background: rgba(52, 211, 153, 0.08);
+      border-left-color: var(--green);
+    }
+    .note.gold {
+      background: rgba(251, 191, 36, 0.08);
+      border-left-color: var(--gold);
+    }
+    ul, ol {
+      padding-left: 22px;
+    }
+    li {
+      margin-bottom: 6px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="hero">
+      <div class="badge-row">
+        <span class="pill">2D Reverse-Engineering Engine</span>
+        <span class="pill green">100% No-AI + Free Gemini BYOK</span>
+        <span class="pill gold">15 Topics + Arabic RTL (Cairo)</span>
+      </div>
+      <h1>CutawayFlow Studio — Official User Guide</h1>
+      <p class="subtitle">
+        Create deterministic <code>0% → 100%</code> Problem → Solution engineering explainer videos locally in <code>9:16</code> and <code>16:9</code> 1080p MP4 — with zero monthly cloud fees.
+      </p>
+    </div>
+
+    <div class="toc">
+      <a href="#install">1. Quick Installation &amp; Launch</a>
+      <a href="#gemini-key">2. Free Gemini API Key (AI BYOK)</a>
+      <a href="#no-ai">3. No-AI Mode (Prompt &amp; JSON Import)</a>
+      <a href="#topics-library">4. 15 Built-in Engineering Topics</a>
+      <a href="#multilingual">5. Multilingual &amp; Arabic RTL (Cairo)</a>
+      <a href="#n8n-autopilot">6. Branding, CLI &amp; n8n Autopilot</a>
+    </div>
+
+    <section id="install">
+      <h2>1. Quick Installation &amp; Launch</h2>
+      <p>Make sure <strong>Node.js 20+</strong> and <strong>Python 3.10+</strong> are installed on your system.</p>
+      <h3>Windows</h3>
+      <pre>install.bat
+start_studio.bat</pre>
+      <h3>macOS / Linux</h3>
+      <pre>chmod +x install.sh start_studio.sh
+./install.sh
+./start_studio.sh</pre>
+      <p>The local Studio Web UI automatically opens at <code>http://127.0.0.1:8420</code>.</p>
+    </section>
+
+    <section id="gemini-key">
+      <h2>2. How to Get a Free Gemini API Key (AI Auto BYOK Mode)</h2>
+      <p>CutawayFlow Studio includes an optional <strong>Bring Your Own Key (BYOK)</strong> AI mode powered by Google Gemini's free tier:</p>
+      <ol>
+        <li>Visit <strong>Google AI Studio</strong> at <code>https://aistudio.google.com/apikey</code> and sign in with a Google account.</li>
+        <li>Click <strong>Create API key</strong> and copy the key starting with <code>AIza...</code>.</li>
+        <li>In Studio's left panel, open <strong>1. AI Auto (BYOK)</strong>, paste your key into the Gemini Key input, and click <strong>Save</strong> (or open <strong>API Settings</strong> in the top bar).</li>
+        <li>Type any engineering topic (e.g., <em>How an Electric Elevator Works</em> or <em>كيف يعمل التكييف</em>), select <strong>Free Edge TTS</strong> (no key needed) or <strong>Gemini 3.8 Flash TTS</strong>, and click <strong>Generate Video + Voiceover</strong>.</li>
+      </ol>
+      <div class="note green">
+        <strong>Privacy First:</strong> Your API key is saved strictly locally on your computer inside <code>local_settings.json</code> and is sent directly from your machine only to the provider you choose.
+      </div>
+      <div class="shot">
+        <img src="screenshots/01_studio_ai_byok.png" alt="CutawayFlow Studio AI Auto BYOK Mode" />
+        <div class="shot-cap">Studio 2D Reverse-Engineering Workspace — 1. AI Auto (BYOK) panel, live 9:16 stage preview, and Brand &amp; Colors inspector.</div>
+      </div>
+    </section>
+
+    <section id="no-ai">
+      <h2>3. No-AI Mode (Copy Ready Prompt &amp; Import JSON)</h2>
+      <p>Prefer to work <strong>100% offline with zero API keys</strong>? Open the <strong>2. No-AI / JSON</strong> tab in the left panel:</p>
+      <h3>Method A: Copy Ready Prompt + Paste JSON (Zero API Cost)</h3>
+      <ol>
+        <li>Enter any custom engineering topic in <strong>Step A</strong> and select your target language in the top bar.</li>
+        <li>Click <strong>Copy Ready Prompt</strong> — Studio copies a strict Few-Shot Golden Example schema prompt to your clipboard.</li>
+        <li>Paste that prompt into free <strong>ChatGPT</strong> or <strong>Gemini</strong> web chat.</li>
+        <li>Copy the returned JSON response, paste it into <strong>Step B</strong> inside Studio (or upload a <code>.json</code> file), and click <strong>Load JSON</strong>.</li>
+        <li>Upload a local <code>.mp3</code> / <code>.wav</code> voiceover or use <strong>Quick No-AI Caption Sync</strong>, then click <strong>Render MP4</strong>.</li>
+      </ol>
+      <h3>Method B: 1-Click Offline Templates</h3>
+      <p>Click any topic in the <strong>15 Built-in Engineering Topics</strong> quick list (or top dropdown) to load a full deterministic <code>0% → 100%</code> blueprint immediately offline.</p>
+      <div class="shot">
+        <img src="screenshots/02_studio_no_ai_json.png" alt="CutawayFlow Studio No-AI JSON Import Mode" />
+        <div class="shot-cap">2. No-AI / JSON Tab — Copy Ready Prompt, Paste/Import Storyboard JSON, Offline Audio Upload, and 15-Topic Quick Library.</div>
+      </div>
+    </section>
+
+    <section id="topics-library">
+      <h2>4. 15 Built-in Engineering Topics Library (<code>topics_library.json</code>)</h2>
+      <p>Every topic follows our viral <strong>Problem → Solution</strong> reverse-engineering progression from raw <code>0%</code> setup to <code>100%</code> modern safety &amp; user controls, ending with an interactive Quiz Card:</p>
+      <div class="topic-grid">
+        <div class="topic-card"><strong>01. Electric Elevator</strong><br/>Rope &amp; Pulley → Counterweight → Safety Brake</div>
+        <div class="topic-card"><strong>02. 4-Stroke Car Engine</strong><br/>Intake → Compression → Spark → Crankshaft</div>
+        <div class="topic-card"><strong>03. Microwave Oven</strong><br/>Magnetron → Waveguide → Turntable</div>
+        <div class="topic-card"><strong>04. Gas Oven Safety</strong><br/>Burner Valve → Thermocouple → Thermostat</div>
+        <div class="topic-card"><strong>05. Hydraulic Excavator</strong><br/>Pascal Fluid Pump → Cylinders → Boom Arm</div>
+        <div class="topic-card"><strong>06. CPU Microprocessor</strong><br/>Transistor Gates → ALU → Clock Pipeline</div>
+        <div class="topic-card"><strong>07. Refrigerator Cycle</strong><br/>Compressor → Condenser → Evaporator</div>
+        <div class="topic-card"><strong>08. ATM Cash Dispenser</strong><br/>Card Auth → Optical Sensors → Roller Stack</div>
+        <div class="topic-card"><strong>09. Solar Power System</strong><br/>PV Cells → MPPT Inverter → Grid/Battery</div>
+        <div class="topic-card"><strong>10. Underground Sewage</strong><br/>Gravity Slope → Traps → Treatment Flow</div>
+        <div class="topic-card"><strong>11. Turbofan Jet Engine</strong><br/>Bypass Fan → Compressor → Exhaust Thrust</div>
+        <div class="topic-card"><strong>12. Split Air Conditioner</strong><br/>Indoor Evaporator → Outdoor Condenser</div>
+        <div class="topic-card"><strong>13. Washing Machine</strong><br/>Drum Agitation → Drain Pump → Spin Balance</div>
+        <div class="topic-card"><strong>14. Wind Turbine</strong><br/>Airfoil Blades → Gearbox → Grid Generator</div>
+        <div class="topic-card"><strong>15. RO Water Purifier</strong><br/>Sediment → Carbon → Semi-Permeable RO</div>
+      </div>
+    </section>
+
+    <section id="multilingual">
+      <h2>5. Multilingual &amp; Full Arabic RTL (<code>Cairo</code>) Support</h2>
+      <p>Produce viral engineering explainers in <strong>English</strong>, <strong>Arabic (العربية RTL)</strong>, <strong>Spanish (Español)</strong>, <strong>French (Français)</strong>, or <strong>Auto-Detect</strong>:</p>
+      <ul>
+        <li>Select <strong>العربية (Arabic RTL)</strong> from the top bar language dropdown.</li>
+        <li>Studio automatically enables <code>dir="rtl"</code>, loads Google Fonts <strong>Cairo</strong> with zero letter-spacing distortion, and aligns pointer callout labels, viral word-pop captions, and the End Question Card cleanly right-to-left.</li>
+        <li><strong>Auto-Matched Voices</strong>: Free <strong>Edge TTS</strong> automatically selects <code>ar-SA-HamedNeural</code> for Arabic (with no API key needed), or you can select <strong>Gemini 3.8 Flash TTS</strong>.</li>
+      </ul>
+      <div class="shot">
+        <img src="screenshots/03_studio_rtl_branding.png" alt="CutawayFlow Studio Arabic RTL and Brand Colors" />
+        <div class="shot-cap">Arabic RTL Mode + Brand &amp; Colors Panel — Custom 2D Environments, Accent Colors, Channel Logo Upload, and Editable CTA Footer.</div>
+      </div>
+    </section>
+
+    <section id="n8n-autopilot">
+      <h2>6. Brand Identity, Headless CLI &amp; n8n Daily Autopilot Add-On</h2>
+      <h3>Brand &amp; Colors Panel</h3>
+      <ul>
+        <li>Switch between <strong>6 2D Environments</strong>: <code>building_sky</code>, <code>road_garage</code>, <code>kitchen_tiles</code>, <code>workshop_lab</code>, <code>underground_strata</code>, and <code>tech_blueprint</code>.</li>
+        <li>Customize accent/background colors, upload a transparent channel logo (<code>.png</code>/<code>.webp</code>), and add a custom CTA footer.</li>
+        <li>Toggle <strong>Fast Draft (0.5x)</strong> for rapid 4-second previews, or render full <code>1080×1920</code> (<code>9:16</code>) / <code>1920×1080</code> (<code>16:9</code>) MP4s.</li>
+      </ul>
+      <h3>Headless CLI Validation &amp; Rendering</h3>
+      <pre>npx tsc --noEmit
+npm run validate:cli -- --input topics_library.json
+npm run render:cli -- --input out/my_storyboard.json --output out/video.mp4
+npm run render:cli -- --input out/my_storyboard.json --output out/stills --stills 60,300</pre>
+      <h3>n8n Daily Autopilot Add-On (Included in Pro + Agency Edition)</h3>
+      <div class="note gold">
+        <strong>Hands-Free Daily Video Factory:</strong> Import <code>n8n_cutawayflow_workflow.json</code> from <code>CutawayFlow_n8n_Autopilot.zip</code> into your local or self-hosted n8n instance (<code>http://localhost:5678</code>). Configure <code>studioPath</code>, <code>language</code> (<code>en</code>/<code>ar</code>/<code>es</code>/<code>fr</code>), <code>aspectRatio</code> (<code>9:16</code>/<code>16:9</code>), and <code>ttsProvider</code> (<code>edge_tts</code> or <code>gemini_tts</code>) inside the <strong>Autopilot Settings</strong> node. Leave <code>topic</code> empty to auto-rotate through all 15 engineering topics daily at 09:00 and export 1080p MP4s straight into <code>out/</code>!
+      </div>
+    </section>
+  </div>
+</body>
+</html>
